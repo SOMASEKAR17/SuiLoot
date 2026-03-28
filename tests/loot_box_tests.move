@@ -155,7 +155,7 @@ module loot_box::loot_box_tests {
     }
 
     #[test]
-    #[expected_failure(abort_code = loot_box::loot_box::E_INSUFFICIENT_PAYMENT)]
+    #[expected_failure(abort_code = 1)]
     /// Verify that purchase fails with insufficient payment.
     fun test_purchase_insufficient_payment() {
         let mut scenario = ts::begin(ADMIN);
@@ -387,7 +387,7 @@ module loot_box::loot_box_tests {
     }
 
     #[test]
-    #[expected_failure(abort_code = loot_box::loot_box::E_INVALID_WEIGHTS)]
+    #[expected_failure(abort_code = 2)]
     /// Verify that updating weights with invalid sum fails.
     fun test_update_weights_invalid_sum() {
         let mut scenario = ts::begin(ADMIN);
